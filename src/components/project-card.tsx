@@ -11,7 +11,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
   return (
     <article
       aria-labelledby={headingId}
-      className="relative h-full rounded-lg border border-border bg-card p-6 text-card-foreground transition-transform duration-200 ease-out hover:z-10 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
+      className="relative flex h-full flex-col rounded-lg border border-border bg-card p-6 text-card-foreground transition-transform duration-200 ease-out hover:z-10 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
     >
       <p className="font-mono text-xs text-muted-foreground">
         {String(index + 1).padStart(2, "0")} · {project.category}
@@ -37,7 +37,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         {project.facts.join(" · ")}
       </p>
 
-      <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      <ul className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-5 text-sm">
         {project.links.map((link) => (
           <li key={link.href}>
             <a
