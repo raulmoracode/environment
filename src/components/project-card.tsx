@@ -31,7 +31,7 @@ function CopyButton({ text, name }: { text: string; name: string }) {
       type="button"
       onClick={handleCopy}
       aria-label={copied ? `Copied ${name}` : `Copy ${name}`}
-      className={`pointer-events-none absolute right-2 inline-flex items-center justify-center rounded-sm p-1 text-muted-foreground opacity-0 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-safe:transition-[color,opacity] [ul:has(article:hover)>li:hover_&]:pointer-events-auto [ul:has(article:hover)>li:hover_&]:opacity-100 ${
+      className={`pointer-events-none absolute right-2 inline-flex items-center justify-center rounded-sm p-1 text-muted-foreground opacity-0 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-safe:transition-[color,opacity] [ul[data-layout=accordion]:has(article:hover)>li:hover_&]:pointer-events-auto [ul[data-layout=accordion]:has(article:hover)>li:hover_&]:opacity-100 [ul[data-layout=grid]_&]:pointer-events-auto [ul[data-layout=grid]_&]:opacity-100 ${
         isMultiline ? "top-2" : "top-1/2 -translate-y-1/2"
       }`}
     >
@@ -78,7 +78,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       aria-labelledby={headingId}
       className="relative h-full overflow-hidden rounded-lg border border-border bg-card p-6 text-card-foreground"
     >
-      <div className="flex h-full flex-col motion-safe:transition-opacity motion-safe:duration-200 [ul:has(article:hover)>li:not(:hover)_&]:opacity-0">
+      <div className="flex h-full flex-col motion-safe:transition-opacity motion-safe:duration-200 [ul[data-layout=accordion]:has(article:hover)>li:not(:hover)_&]:opacity-0">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h2
             id={headingId}
@@ -121,7 +121,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
       <p
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 flex items-center justify-center font-mono text-xs font-semibold tracking-widest whitespace-nowrap uppercase opacity-0 [writing-mode:vertical-rl] motion-safe:transition-opacity motion-safe:duration-200 [ul:has(article:hover)>li:not(:hover)_&]:opacity-100"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center font-mono text-xs font-semibold tracking-widest whitespace-nowrap uppercase opacity-0 [writing-mode:vertical-rl] motion-safe:transition-opacity motion-safe:duration-200 [ul[data-layout=accordion]:has(article:hover)>li:not(:hover)_&]:opacity-100"
       >
         {project.name}
       </p>
