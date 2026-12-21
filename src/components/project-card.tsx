@@ -11,7 +11,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
   return (
     <article
       aria-labelledby={headingId}
-      className="relative flex h-full flex-col rounded-lg border border-border bg-card p-6 text-card-foreground transition-transform duration-200 ease-out hover:z-10 hover:scale-105 motion-reduce:transition-none motion-reduce:hover:scale-100"
+      className="relative flex h-full flex-col rounded-lg border border-border bg-card p-6 text-card-foreground transition-transform duration-200 ease-out motion-safe:[ul:has(article:hover)_article:not(:hover)&]:scale-95 motion-reduce:transition-none"
     >
       <p className="font-mono text-xs text-muted-foreground">
         {String(index + 1).padStart(2, "0")} · {project.category}
