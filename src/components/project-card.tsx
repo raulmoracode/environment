@@ -15,12 +15,29 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       className="relative h-full overflow-hidden rounded-lg border border-border bg-card p-6 text-card-foreground"
     >
       <div className="flex h-full flex-col motion-safe:transition-opacity motion-safe:duration-200 [ul:has(article:hover)>li:not(:hover)_&]:opacity-0">
-        <h2
-          id={headingId}
-          className="font-mono text-base font-semibold sm:text-lg"
-        >
-          {project.name}
-        </h2>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2
+            id={headingId}
+            className="font-mono text-base font-semibold sm:text-lg"
+          >
+            {project.name}
+          </h2>
+          <ul className="ml-auto flex shrink-0 gap-4 text-xs sm:text-sm">
+            {project.links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-sm underline underline-offset-4 transition-colors hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  {link.label}{" "}
+                  <span className="sr-only">for {project.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <p className="mt-4 text-sm leading-6 text-muted-foreground">
           {project.description}
@@ -31,21 +48,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             <code>{project.snippet}</code>
           </pre>
         ) : null}
-
-        <ul className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-5 text-sm">
-          {project.links.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-sm underline underline-offset-4 transition-colors hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                {link.label} <span className="sr-only">for {project.name}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
 
       <p
