@@ -6,7 +6,7 @@ test("home page renders the ecosystem showcase", async ({ page }) => {
   await expect(
     page.getByRole("heading", { level: 2, name: "raulmoracode-plugins" }),
   ).toBeVisible();
-  await expect(page.getByRole("article")).toHaveCount(3);
+  await expect(page.getByRole("article")).toHaveCount(4);
 });
 
 test("each code block copies its content with the copy button", async ({
@@ -19,7 +19,7 @@ test("each code block copies its content with the copy button", async ({
   const projectsWithCode = ecosystemProjects.filter(
     (project) => project.snippet,
   );
-  expect(projectsWithCode).toHaveLength(3);
+  expect(projectsWithCode).toHaveLength(4);
 
   for (const project of projectsWithCode) {
     const card = page.getByRole("article", { name: project.name });
@@ -41,15 +41,16 @@ test("hovering a card minimizes the other two into thin cards", async ({
   await page.goto("/");
   const cards = page.getByRole("article");
 
+  const cardCount = await cards.count();
   const firstBox = await cards.nth(0).boundingBox();
   const initialWidth = firstBox?.width ?? 0;
   const initialHeight = firstBox?.height ?? 0;
   expect(initialWidth).toBeGreaterThan(0);
 
-  for (const hoveredIndex of [0, 1, 2]) {
+  for (const hoveredIndex of Array.from({ length: cardCount }, (_, i) => i)) {
     await cards.nth(hoveredIndex).hover();
 
-    for (const index of [0, 1, 2]) {
+    for (const index of Array.from({ length: cardCount }, (_, i) => i)) {
       if (index === hoveredIndex) {
         await expect
           .poll(async () => (await cards.nth(index).boundingBox())?.width ?? 0)

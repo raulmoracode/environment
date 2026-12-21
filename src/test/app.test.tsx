@@ -19,12 +19,13 @@ describe("App", () => {
   it("renders one card per project with its repository link", () => {
     render(<App />);
 
-    expect(screen.getAllByRole("article")).toHaveLength(3);
+    expect(screen.getAllByRole("article")).toHaveLength(4);
 
     for (const name of [
       "raulmoracode-plugins",
       "raulmoracode-skills",
       "raulmoracode-create",
+      "raulmoracode-icons",
     ]) {
       expect(screen.getByRole("heading", { level: 2, name })).toBeDefined();
       expect(

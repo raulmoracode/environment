@@ -69,4 +69,16 @@ export const ecosystemProjects: EcosystemProject[] = [
       },
     ],
   },
+  {
+    id: "icons",
+    name: "raulmoracode-icons",
+    description: "React icon library for RaulMoraCode projects.",
+    snippet: "npm install @raulmoracode/icons",
+    links: [
+      {
+        label: "Repository",
+        href: "https://github.com/raulmoracode/raulmoracode-icons",
+      },
+    ],
+  },
 ];
