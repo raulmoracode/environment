@@ -33,7 +33,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         ) : null}
 
         <p className="mt-4 text-xs leading-5 text-muted-foreground">
-          {project.facts.join(" · ")}
+          {project.meta}
         </p>
 
         <ul className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-5 text-sm">

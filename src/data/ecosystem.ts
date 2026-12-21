@@ -2,7 +2,7 @@ export type EcosystemProject = {
   id: string;
   name: string;
   description: string;
-  facts: string[];
+  meta: string;
   snippet?: string;
   links: { label: string; href: string }[];
 };
@@ -12,12 +12,8 @@ export const ecosystemProjects: EcosystemProject[] = [
     id: "plugins",
     name: "raulmoracode-plugins",
     description:
-      "Plugins for OpenCode and OpenCode Desktop: skill gates that keep edits and git actions behind the right skills, plus a desktop sidebar and quick actions.",
-    facts: [
-      "13 plugins · 6 server, 7 Desktop",
-      "Loaded from a directory listed in opencode.json",
-      "TypeScript · pnpm workspace · MIT",
-    ],
+      "OpenCode plugins: skill gates for edits and git, plus desktop sidebar helpers.",
+    meta: "13 plugins · MIT",
     links: [
       {
         label: "Repository",
@@ -28,13 +24,8 @@ export const ecosystemProjects: EcosystemProject[] = [
   {
     id: "skills",
     name: "raulmoracode-skills",
-    description:
-      "A versioned catalog of skills for OpenCode v2, served over HTTPS with no install step. OpenCode fetches the catalog and reloads a skill only when its version changes.",
-    facts: [
-      "70 skills across 9 categories",
-      "Catalog v2.2.0 · static build on GitHub Pages",
-      "MIT",
-    ],
+    description: "Skills catalog for OpenCode v2, served over HTTPS.",
+    meta: "70 skills · v2.2.0 · MIT",
     snippet:
       '"skills": ["https://raulmoracode.github.io/raulmoracode-skills/"]',
     links: [
@@ -51,13 +42,8 @@ export const ecosystemProjects: EcosystemProject[] = [
   {
     id: "create",
     name: "raulmoracode-create",
-    description:
-      "A terminal CLI that scaffolds a ready-to-publish React + Vite or Next.js project with TypeScript, Tailwind v4, Biome, Vitest, Playwright, Husky and optional shadcn extras.",
-    facts: [
-      "v2.0.0 · React + Vite or Next.js",
-      "Requires Node 24+, pnpm and Git",
-      "MIT",
-    ],
+    description: "Scaffold React + Vite or Next.js projects from the terminal.",
+    meta: "v2.0.0 · MIT",
     snippet: "npm install -g @raulmoracode/create",
     links: [
       {
