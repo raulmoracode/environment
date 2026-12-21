@@ -42,6 +42,17 @@ function CopyButton({ text, name }: { text: string; name: string }) {
   );
 }
 
+function CodeBlock({ code, label }: { code: string; label: string }) {
+  return (
+    <div className="relative mt-4">
+      <pre className="overflow-x-auto rounded-md bg-muted py-2 pr-10 pl-3 font-mono text-xs text-foreground">
+        <code>{code}</code>
+      </pre>
+      <CopyButton text={code} name={label} />
+    </div>
+  );
+}
+
 function LinkIcon({ label }: { label: string }) {
   return label === "Catalog" ? <Globe size={16} /> : <Github size={16} />;
 }
@@ -85,13 +96,15 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {project.description}
         </p>
 
+        {project.install ? (
+          <CodeBlock code={project.install} label={`${project.name} install`} />
+        ) : null}
+
         {project.snippet ? (
-          <div className="relative mt-4">
-            <pre className="overflow-x-auto rounded-md bg-muted py-2 pr-10 pl-3 font-mono text-xs text-foreground">
-              <code>{project.snippet}</code>
-            </pre>
-            <CopyButton text={project.snippet} name={project.name} />
-          </div>
+          <CodeBlock
+            code={project.snippet}
+            label={project.install ? `${project.name} config` : project.name}
+          />
         ) : null}
       </div>
 

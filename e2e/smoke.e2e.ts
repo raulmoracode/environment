@@ -16,22 +16,37 @@ test("each code block copies its content with the copy button", async ({
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
 
-  const projectsWithCode = ecosystemProjects.filter(
-    (project) => project.snippet,
-  );
-  expect(projectsWithCode).toHaveLength(4);
+  const blocks = ecosystemProjects.flatMap((project) => {
+    const entries: { label: string; code: string; project: string }[] = [];
+    if (project.install) {
+      entries.push({
+        label: `${project.name} install`,
+        code: project.install,
+        project: project.name,
+      });
+    }
+    if (project.snippet) {
+      entries.push({
+        label: project.install ? `${project.name} config` : project.name,
+        code: project.snippet,
+        project: project.name,
+      });
+    }
+    return entries;
+  });
+  expect(blocks).toHaveLength(5);
 
-  for (const project of projectsWithCode) {
-    const card = page.getByRole("article", { name: project.name });
+  for (const block of blocks) {
+    const card = page.getByRole("article", { name: block.project });
     await card.hover();
 
-    await card.getByRole("button", { name: `Copy ${project.name}` }).click();
+    await card.getByRole("button", { name: `Copy ${block.label}` }).click();
     await expect(
-      card.getByRole("button", { name: `Copied ${project.name}` }),
+      card.getByRole("button", { name: `Copied ${block.label}` }),
     ).toBeVisible();
 
     const clipboard = await page.evaluate(() => navigator.clipboard.readText());
-    expect(clipboard).toBe(project.snippet);
+    expect(clipboard).toBe(block.code);
   }
 });
 
