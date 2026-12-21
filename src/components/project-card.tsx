@@ -4,7 +4,6 @@ import type { EcosystemProject } from "@/data/ecosystem";
 
 type ProjectCardProps = {
   project: EcosystemProject;
-  index: number;
 };
 
 function CopyButton({ text, name }: { text: string; name: string }) {
@@ -44,9 +43,8 @@ function LinkIcon({ label }: { label: string }) {
   return label === "Catalog" ? <Globe size={16} /> : <Github size={16} />;
 }
 
-export function ProjectCard({ project, index }: ProjectCardProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
   const headingId = `project-${project.id}-title`;
-  const number = String(index + 1).padStart(2, "0");
 
   return (
     <article
@@ -98,7 +96,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 flex items-center justify-center font-mono text-xs font-semibold tracking-widest whitespace-nowrap uppercase opacity-0 [writing-mode:vertical-rl] motion-safe:transition-opacity motion-safe:duration-200 [ul:has(article:hover)>li:not(:hover)_&]:opacity-100"
       >
-        {number} · {project.name}
+        {project.name}
       </p>
     </article>
   );
