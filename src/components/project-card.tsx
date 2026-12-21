@@ -30,7 +30,7 @@ function CopyButton({ text, name }: { text: string; name: string }) {
       type="button"
       onClick={handleCopy}
       aria-label={copied ? `Copied ${name}` : `Copy ${name}`}
-      className="absolute top-2 right-2 inline-flex rounded-sm p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="absolute top-1/2 right-2 inline-flex -translate-y-1/2 items-center justify-center rounded-sm p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       <span className="inline-flex">
         {copied ? <CopyCheck size={16} /> : <Copy size={16} />}
