@@ -9,6 +9,7 @@ type ProjectCardProps = {
 function CopyButton({ text, name }: { text: string; name: string }) {
   const [copied, setCopied] = useState(false);
   const timeoutRef = useRef<number | undefined>(undefined);
+  const isMultiline = text.includes("\n");
 
   useEffect(() => () => window.clearTimeout(timeoutRef.current), []);
 
@@ -30,7 +31,9 @@ function CopyButton({ text, name }: { text: string; name: string }) {
       type="button"
       onClick={handleCopy}
       aria-label={copied ? `Copied ${name}` : `Copy ${name}`}
-      className="absolute top-1/2 right-2 inline-flex -translate-y-1/2 items-center justify-center rounded-sm p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className={`absolute right-2 inline-flex items-center justify-center rounded-sm p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+        isMultiline ? "top-2" : "top-1/2 -translate-y-1/2"
+      }`}
     >
       <span className="inline-flex">
         {copied ? <CopyCheck size={16} /> : <Copy size={16} />}
