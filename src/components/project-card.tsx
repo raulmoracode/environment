@@ -32,10 +32,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           </pre>
         ) : null}
 
-        <p className="mt-4 text-xs leading-5 text-muted-foreground">
-          {project.meta}
-        </p>
-
         <ul className="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-5 text-sm">
           {project.links.map((link) => (
             <li key={link.href}>
