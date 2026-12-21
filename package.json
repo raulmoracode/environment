@@ -15,6 +15,7 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "@raulmoracode/icons": "^1.0.2",
     "clsx": "^2.1.1",
     "radix-ui": "^1.9.1",
     "react": "^19.2.8",
