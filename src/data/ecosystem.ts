@@ -12,6 +12,25 @@ export const ecosystemProjects: EcosystemProject[] = [
     name: "raulmoracode-plugins",
     description:
       "OpenCode plugins: skill gates for edits and git, plus desktop sidebar helpers.",
+    snippet: `{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    "../plugins/require",
+    "../plugins/policy",
+    "../plugins/path",
+    "../plugins/doctor",
+    "../plugins/usage",
+    "../plugins/git",
+    "../plugins/terminal",
+    "../plugins/vscode",
+    "../plugins/links",
+    "../plugins/pull-requests",
+    "../plugins/issues",
+    "../plugins/repository",
+    "../plugins/desktop-sidebar"
+  ],
+  "skills": ["https://raulmoracode.github.io/raulmoracode-skills/"]
+}`,
     links: [
       {
         label: "Repository",
@@ -23,8 +42,10 @@ export const ecosystemProjects: EcosystemProject[] = [
     id: "skills",
     name: "raulmoracode-skills",
     description: "Skills catalog for OpenCode v2, served over HTTPS.",
-    snippet:
-      '"skills": ["https://raulmoracode.github.io/raulmoracode-skills/"]',
+    snippet: `{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["https://raulmoracode.github.io/raulmoracode-skills/"]
+}`,
     links: [
       {
         label: "Catalog",
