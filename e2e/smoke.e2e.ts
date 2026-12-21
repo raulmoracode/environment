@@ -27,9 +27,22 @@ test("each code block copies its content with the copy button", async ({
 
   for (const block of blocks) {
     const card = page.getByRole("article", { name: block.project });
+    const copyButton = card.getByRole("button", {
+      name: `Copy ${block.label}`,
+    });
+
+    await page.mouse.move(0, 0);
+    await expect
+      .poll(() => copyButton.evaluate((el) => getComputedStyle(el).opacity))
+      .toBe("0");
+
     await card.hover();
 
-    await card.getByRole("button", { name: `Copy ${block.label}` }).click();
+    await expect
+      .poll(() => copyButton.evaluate((el) => getComputedStyle(el).opacity))
+      .toBe("1");
+
+    await copyButton.click();
     await expect(
       card.getByRole("button", { name: `Copied ${block.label}` }),
     ).toBeVisible();

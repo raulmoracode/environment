@@ -31,7 +31,7 @@ function CopyButton({ text, name }: { text: string; name: string }) {
       type="button"
       onClick={handleCopy}
       aria-label={copied ? `Copied ${name}` : `Copy ${name}`}
-      className={`absolute right-2 inline-flex items-center justify-center rounded-sm p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+      className={`pointer-events-none absolute right-2 inline-flex items-center justify-center rounded-sm p-1 text-muted-foreground opacity-0 hover:text-foreground focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-safe:transition-[color,opacity] [ul:has(article:hover)>li:hover_&]:pointer-events-auto [ul:has(article:hover)>li:hover_&]:opacity-100 ${
         isMultiline ? "top-2" : "top-1/2 -translate-y-1/2"
       }`}
     >
