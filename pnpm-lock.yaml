@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@raulmoracode/icons':
+        specifier: ^1.0.2
+        version: 1.0.2(react@19.3.1)
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -983,6 +986,11 @@ packages:
         optional: true
       react-dom:
         optional: true
+
+  '@raulmoracode/icons@1.0.2':
+    resolution: {integrity: sha512-WSnOqgrsdmmrq+Uv7d+VExqy/7QxYY0oOVBiGrqfpGWIhbDMDZYxjjcfrwy93fUMN+eMSZOh1HsVRFgTrqeF7g==}
+    peerDependencies:
+      react: ^19.0.0
 
   '@rolldown/binding-android-arm-eabi@1.5.1':
     resolution: {integrity: sha512-ZGJ1GJMeVhFHiNbnHbct7YzanG2lBXfP1hiKVck278QOe2jQhPttXQ+euA1UbwrR9QgL057bMzJZVICpFnbXAQ==}
@@ -2920,6 +2928,10 @@ snapshots:
       '@types/react-dom': 19.3.0(@types/react@19.3.4)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
+
+  '@raulmoracode/icons@1.0.2(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
 
   '@rolldown/binding-android-arm-eabi@1.5.1':
     optional: true
