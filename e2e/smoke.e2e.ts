@@ -16,24 +16,13 @@ test("each code block copies its content with the copy button", async ({
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/");
 
-  const blocks = ecosystemProjects.flatMap((project) => {
-    const entries: { label: string; code: string; project: string }[] = [];
-    if (project.install) {
-      entries.push({
-        label: `${project.name} install`,
-        code: project.install,
-        project: project.name,
-      });
-    }
-    if (project.snippet) {
-      entries.push({
-        label: project.install ? `${project.name} config` : project.name,
-        code: project.snippet,
-        project: project.name,
-      });
-    }
-    return entries;
-  });
+  const blocks = ecosystemProjects.flatMap((project) =>
+    (project.blocks ?? []).map((block) => ({
+      label: `${project.name} ${block.label}`,
+      code: block.code,
+      project: project.name,
+    })),
+  );
   expect(blocks).toHaveLength(5);
 
   for (const block of blocks) {

@@ -2,8 +2,7 @@ export type EcosystemProject = {
   id: string;
   name: string;
   description: string;
-  install?: string;
-  snippet?: string;
+  blocks?: { label: string; code: string }[];
   links: { label: string; href: string }[];
 };
 
@@ -13,8 +12,14 @@ export const ecosystemProjects: EcosystemProject[] = [
     name: "raulmoracode-plugins",
     description:
       "OpenCode plugins: skill gates for edits and git, plus desktop sidebar helpers.",
-    install: "npm install @raulmoracode/opencode-<plugin>",
-    snippet: `{
+    blocks: [
+      {
+        label: "Terminal",
+        code: "npm install @raulmoracode/opencode-<plugin>",
+      },
+      {
+        label: "opencode.json",
+        code: `{
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
     "@raulmoracode/opencode-require",
@@ -33,6 +38,8 @@ export const ecosystemProjects: EcosystemProject[] = [
   ],
   "skills": ["https://raulmoracode.github.io/raulmoracode-skills/"]
 }`,
+      },
+    ],
     links: [
       {
         label: "Repository",
@@ -44,10 +51,15 @@ export const ecosystemProjects: EcosystemProject[] = [
     id: "skills",
     name: "raulmoracode-skills",
     description: "Skills catalog for OpenCode v2, served over HTTPS.",
-    snippet: `{
+    blocks: [
+      {
+        label: "opencode.json",
+        code: `{
   "$schema": "https://opencode.ai/config.json",
   "skills": ["https://raulmoracode.github.io/raulmoracode-skills/"]
 }`,
+      },
+    ],
     links: [
       {
         label: "Catalog",
@@ -63,7 +75,12 @@ export const ecosystemProjects: EcosystemProject[] = [
     id: "create",
     name: "raulmoracode-create",
     description: "Scaffold React + Vite or Next.js projects from the terminal.",
-    snippet: "npm install -g @raulmoracode/create",
+    blocks: [
+      {
+        label: "Terminal",
+        code: "npm install -g @raulmoracode/create",
+      },
+    ],
     links: [
       {
         label: "Repository",
@@ -75,7 +92,12 @@ export const ecosystemProjects: EcosystemProject[] = [
     id: "icons",
     name: "raulmoracode-icons",
     description: "React icon library for RaulMoraCode projects.",
-    snippet: "npm install @raulmoracode/icons",
+    blocks: [
+      {
+        label: "Terminal",
+        code: "npm install @raulmoracode/icons",
+      },
+    ],
     links: [
       {
         label: "Repository",
