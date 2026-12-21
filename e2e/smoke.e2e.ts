@@ -14,7 +14,9 @@ test("hovering a card minimizes the other two into thin cards", async ({
   await page.goto("/");
   const cards = page.getByRole("article");
 
-  const initialWidth = (await cards.nth(0).boundingBox())?.width ?? 0;
+  const firstBox = await cards.nth(0).boundingBox();
+  const initialWidth = firstBox?.width ?? 0;
+  const initialHeight = firstBox?.height ?? 0;
   expect(initialWidth).toBeGreaterThan(0);
 
   for (const hoveredIndex of [0, 1, 2]) {
@@ -30,6 +32,13 @@ test("hovering a card minimizes the other two into thin cards", async ({
           .poll(async () => (await cards.nth(index).boundingBox())?.width ?? 0)
           .toBeLessThan(80);
       }
+
+      await expect
+        .poll(async () => {
+          const height = (await cards.nth(index).boundingBox())?.height ?? 0;
+          return Math.abs(height - initialHeight);
+        })
+        .toBeLessThan(1);
     }
   }
 });

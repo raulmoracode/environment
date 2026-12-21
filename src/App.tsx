@@ -5,7 +5,7 @@ function App() {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <h1 className="sr-only">The raulmoracode ecosystem</h1>
-      <ul className="flex min-h-screen flex-col gap-3 p-3 md:flex-row">
+      <ul className="flex min-h-screen flex-col gap-3 p-3 md:h-screen md:flex-row md:overflow-hidden">
         {ecosystemProjects.map((project, index) => (
           <li
             key={project.id}
