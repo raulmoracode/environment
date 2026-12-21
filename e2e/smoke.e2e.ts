@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { ecosystemProjects } from "../src/data/ecosystem";
 
 test("home page renders the ecosystem showcase", async ({ page }) => {
   await page.goto("/");
@@ -6,6 +7,32 @@ test("home page renders the ecosystem showcase", async ({ page }) => {
     page.getByRole("heading", { level: 2, name: "raulmoracode-plugins" }),
   ).toBeVisible();
   await expect(page.getByRole("article")).toHaveCount(3);
+});
+
+test("each code block copies its content with the copy button", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+
+  const projectsWithCode = ecosystemProjects.filter(
+    (project) => project.snippet,
+  );
+  expect(projectsWithCode).toHaveLength(3);
+
+  for (const project of projectsWithCode) {
+    const card = page.getByRole("article", { name: project.name });
+    await card.hover();
+
+    await card.getByRole("button", { name: `Copy ${project.name}` }).click();
+    await expect(
+      card.getByRole("button", { name: `Copied ${project.name}` }),
+    ).toBeVisible();
+
+    const clipboard = await page.evaluate(() => navigator.clipboard.readText());
+    expect(clipboard).toBe(project.snippet);
+  }
 });
 
 test("hovering a card minimizes the other two into thin cards", async ({

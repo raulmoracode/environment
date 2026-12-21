@@ -1,9 +1,59 @@
+import { useEffect, useRef, useState } from "react";
 import type { EcosystemProject } from "@/data/ecosystem";
 
 type ProjectCardProps = {
   project: EcosystemProject;
   index: number;
 };
+
+function CopyButton({ text, name }: { text: string; name: string }) {
+  const [copied, setCopied] = useState(false);
+  const timeoutRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(timeoutRef.current), []);
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Clipboard access can be denied by the browser; leave the button unchanged.
+      return;
+    }
+
+    setCopied(true);
+    window.clearTimeout(timeoutRef.current);
+    timeoutRef.current = window.setTimeout(() => setCopied(false), 1500);
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      aria-label={copied ? `Copied ${name}` : `Copy ${name}`}
+      className="absolute top-2 right-2 inline-flex rounded-sm p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="size-3.5"
+      >
+        {copied ? (
+          <path d="M20 6 9 17l-5-5" />
+        ) : (
+          <>
+            <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+          </>
+        )}
+      </svg>
+    </button>
+  );
+}
 
 function LinkIcon({ label }: { label: string }) {
   if (label === "Catalog") {
@@ -75,9 +125,12 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         </p>
 
         {project.snippet ? (
-          <pre className="mt-4 overflow-x-auto rounded-md bg-muted px-3 py-2 font-mono text-xs text-foreground">
-            <code>{project.snippet}</code>
-          </pre>
+          <div className="relative mt-4">
+            <pre className="overflow-x-auto rounded-md bg-muted py-2 pr-10 pl-3 font-mono text-xs text-foreground">
+              <code>{project.snippet}</code>
+            </pre>
+            <CopyButton text={project.snippet} name={project.name} />
+          </div>
         ) : null}
       </div>
 
