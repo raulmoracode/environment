@@ -1,7 +1,6 @@
 export type EcosystemProject = {
   id: string;
   name: string;
-  category: string;
   description: string;
   facts: string[];
   snippet?: string;
@@ -12,7 +11,6 @@ export const ecosystemProjects: EcosystemProject[] = [
   {
     id: "plugins",
     name: "raulmoracode-plugins",
-    category: "OpenCode plugins",
     description:
       "Plugins for OpenCode and OpenCode Desktop: skill gates that keep edits and git actions behind the right skills, plus a desktop sidebar and quick actions.",
     facts: [
@@ -30,7 +28,6 @@ export const ecosystemProjects: EcosystemProject[] = [
   {
     id: "skills",
     name: "raulmoracode-skills",
-    category: "Skills catalog",
     description:
       "A versioned catalog of skills for OpenCode v2, served over HTTPS with no install step. OpenCode fetches the catalog and reloads a skill only when its version changes.",
     facts: [
@@ -54,7 +51,6 @@ export const ecosystemProjects: EcosystemProject[] = [
   {
     id: "create",
     name: "raulmoracode-create",
-    category: "Project generator",
     description:
       "A terminal CLI that scaffolds a ready-to-publish React + Vite or Next.js project with TypeScript, Tailwind v4, Biome, Vitest, Playwright, Husky and optional shadcn extras.",
     facts: [

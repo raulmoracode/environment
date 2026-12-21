@@ -15,12 +15,9 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       className="relative h-full overflow-hidden rounded-lg border border-border bg-card p-6 text-card-foreground"
     >
       <div className="flex h-full flex-col motion-safe:transition-opacity motion-safe:duration-200 [ul:has(article:hover)>li:not(:hover)_&]:opacity-0">
-        <p className="font-mono text-xs text-muted-foreground">
-          {number} · {project.category}
-        </p>
         <h2
           id={headingId}
-          className="mt-1 font-mono text-base font-semibold sm:text-lg"
+          className="font-mono text-base font-semibold sm:text-lg"
         >
           {project.name}
         </h2>
