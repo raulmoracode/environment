@@ -13,8 +13,7 @@ export const ecosystemProjects: EcosystemProject[] = [
     name: "raulmoracode-plugins",
     description:
       "OpenCode plugins: skill gates for edits and git, plus desktop sidebar helpers.",
-    install:
-      "npm install @raulmoracode/opencode-require @raulmoracode/opencode-policy @raulmoracode/opencode-path @raulmoracode/opencode-doctor @raulmoracode/opencode-usage @raulmoracode/opencode-git @raulmoracode/opencode-terminal @raulmoracode/opencode-vscode @raulmoracode/opencode-links @raulmoracode/opencode-pull-requests @raulmoracode/opencode-issues @raulmoracode/opencode-repository @raulmoracode/opencode-desktop-sidebar",
+    install: "npm install @raulmoracode/opencode-<plugin>",
     snippet: `{
   "$schema": "https://opencode.ai/config.json",
   "plugins": [
