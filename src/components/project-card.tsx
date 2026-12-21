@@ -42,17 +42,25 @@ function CopyButton({ text, name }: { text: string; name: string }) {
   );
 }
 
-function CodeBlock({ code, label }: { code: string; label: string }) {
+function CodeBlock({
+  code,
+  caption,
+  name,
+}: {
+  code: string;
+  caption: string;
+  name: string;
+}) {
   return (
     <div className="mt-4">
       <p className="mb-1 font-mono text-[11px] text-muted-foreground">
-        {label}
+        {caption}
       </p>
       <div className="relative">
         <pre className="overflow-x-auto rounded-md bg-muted py-2 pr-10 pl-3 font-mono text-xs text-foreground">
           <code>{code}</code>
         </pre>
-        <CopyButton text={code} name={label} />
+        <CopyButton text={code} name={name} />
       </div>
     </div>
   );
@@ -105,7 +113,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <CodeBlock
             key={`${project.id}-${block.label}`}
             code={block.code}
-            label={`${project.name} ${block.label}`}
+            caption={block.label}
+            name={`${project.name} ${block.label}`}
           />
         ))}
       </div>
